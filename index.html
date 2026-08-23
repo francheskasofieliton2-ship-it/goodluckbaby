@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Jzen 🌷</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    color: #49354f;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fff7fc,
+            #f3e5ff
+        );
+}
+
+/* =========================
+   SCREEN
+========================= */
+
+.screen {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    position: relative;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    width: 100%;
+    max-width: 520px;
+
+    padding: 38px 25px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.85);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 60px rgba(120,70,140,0.18);
+
+    position: relative;
+
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.small-text {
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    color: #927e94;
+
+}
+
+h1 {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(45px, 13vw, 70px);
+
+    margin: 12px 0;
+
+    color: #8d4d94;
+
+}
+
+h2 {
+
+    font-family: Georgia, serif;
+
+    font-size: 34px;
+
+    color: #8d4d94;
+
+}
+
+p {
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+/* =========================
+   FLOWER
+========================= */
+
+.flower-container {
+
+    width: 190px;
+    height: 190px;
+
+    margin: 30px auto;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+
+    animation: float 3s ease-in-out infinite;
+
+}
+
+.flower-container img {
+
+    width: 200px;
+    height: 200px;
+
+    object-fit: contain;
+
+    display: block;
+
+}
+
+@keyframes float {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+.click-text {
+
+    font-size: 13px;
+
+    color: #9a889c;
+
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+
+    display: none;
+
+    animation: messageAppear .8s ease;
+
+}
+
+@keyframes messageAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+
+    border: none;
+
+    padding: 14px 27px;
+
+    margin-top: 15px;
+
+    border-radius: 30px;
+
+    background: #9865a2;
+
+    color: white;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: .25s;
+
+}
+
+button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(120,70,140,.25);
+
+}
+
+/* =========================
+   INVITATION
+========================= */
+
+#inviteScreen {
+
+    display: none;
+
+}
+
+/* =========================
+   CALENDAR AREA
+========================= */
+
+.calendar-area {
+
+    position: relative;
+
+    margin-top: 40px;
+
+    padding: 25px 5px;
+
+}
+
+/* =========================
+   CALENDAR DECORATIONS
+========================= */
+
+.calendar-img {
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    object-fit: contain;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(
+            0 8px 8px rgba(100,60,100,.15)
+        );
+
+}
+
+/* TOP LEFT */
+
+.img-one {
+
+    top: 100px;
+
+    left: 50px;
+
+    transform: rotate(-20deg);
+
+}
+
+/* TOP RIGHT */
+
+.img-two {
+
+    top: 55px;
+
+    right: 20px;
+
+    transform: rotate(20deg);
+
+}
+
+/* BOTTOM LEFT */
+
+.img-three {
+
+    bottom: -45px;
+
+    left: -25px;
+
+    width: 150px;
+    height: 150px;
+
+    transform: rotate(-25deg);
+
+}
+
+/* =========================
+   CALENDAR BOX
+========================= */
+
+.calendar-box {
+
+    position: relative;
+
+    z-index: 2;
+
+    background: rgba(255,255,255,.94);
+
+    border-radius: 25px;
+
+    padding: 25px 15px;
+
+    box-shadow:
+        0 12px 35px rgba(120,70,140,.12);
+
+}
+
+/* =========================
+   MONTH
+========================= */
+
+.month {
+
+    font-family: Georgia, serif;
+
+    font-size: 32px;
+
+    color: #8d4d94;
+
+    margin-bottom: 20px;
+
+}
+
+/* =========================
+   WEEKDAYS
+========================= */
+
+.weekdays,
+.days {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, 1fr);
+
+    gap: 6px;
+
+}
+
+.weekdays div {
+
+    font-size: 10px;
+
+    color: #9a889c;
+
+}
+
+/* =========================
+   CALENDAR DAYS
+========================= */
+
+.day {
+
+    aspect-ratio: 1;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 12px;
+
+    background: #fff8fd;
+
+    color: #5d4a60;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: .25s;
+
+}
+
+.day:hover {
+
+    background: #f0dff2;
+
+    transform: scale(1.05);
+
+}
+
+.day.selected {
+
+    background: #a56bad;
+
+    color: white;
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 6px 15px rgba(130,80,145,.25);
+
+}
+
+/* =========================
+   SELECTED MESSAGE
+========================= */
+
+.selected-message {
+
+    min-height: 25px;
+
+    margin-top: 18px;
+
+    color: #805188;
+
+    font-size: 13px;
+
+}
+
+/* =========================
+   FALLING PETALS
+========================= */
+
+.petal {
+
+    position: fixed;
+
+    top: -40px;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+    animation: fall linear forwards;
+
+    opacity: .85;
+
+}
+
+@keyframes fall {
+
+    0% {
+
+        transform:
+            translateY(-40px)
+            rotate(0deg);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+
+    }
+
+}
+
+/* =========================
+   PHONE
+========================= */
+
+@media(max-width:480px) {
+
+    .screen {
+
+        padding: 15px;
+
+    }
+
+    .card {
+
+        padding: 30px 16px;
+
+        border-radius: 25px;
+
+    }
+
+    h1 {
+
+        font-size: 50px;
+
+    }
+
+    .flower-container {
+
+        width: 200px;
+        height: 170px;
+
+    }
+
+    .flower-container img {
+
+        width: 155px;
+        height: 155px;
+
+    }
+
+    .calendar-img {
+
+        width: 65px;
+        height: 65px;
+
+    }
+
+    .img-one {
+
+        left: 50px;
+        top: 50px;
+
+    }
+
+    .img-two {
+
+        right: 18px;
+        top: 35px;
+
+    }
+
+    .img-three {
+
+        left: 15px;
+        bottom: 30px;
+
+    }
+
+    .day {
+
+        font-size: 11px;
+
+        border-radius: 9px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     GOOD LUCK PAGE
+================================================== -->
+
+<section
+    class="screen"
+    id="goodluckScreen"
+>
+
+    <div class="card">
+
+        <div class="small-text">
+
+            A LITTLE SOMETHING FOR 🌸
+
+        </div>
+
+
+        <h1>
+
+            Jzen
+
+        </h1>
+
+
+        <p>
+
+            Before anything else...
+
+            <br>
+
+            I just wanted to wish you
+            <b>good luck.</b>
+
+        </p>
+
+
+        <!-- FLOWER -->
+
+        <div
+            class="flower-container"
+            onclick="showMessage()"
+        >
+
+            <img
+                src="flower.png"
+                alt="Flower"
+            >
+
+        </div>
+
+
+        <div class="click-text">
+
+            tap the flower ♡
+
+        </div>
+
+
+        <!-- GOOD LUCK MESSAGE -->
+
+        <div
+            class="message"
+            id="message"
+        >
+
+            <h2>
+
+                Good luck, Jzen! ♡
+
+            </h2>
+
+
+            <p>
+
+                I know summative can be stressful,
+                but I hope you remember that
+                you've got this.
+
+            </p>
+
+
+            <p>
+
+                Don't pressure yourself too much.
+                Just breathe, do your best,
+                and trust yourself.
+
+            </p>
+
+
+            <p>
+
+                You can do it! 🌺
+
+            </p>
+
+
+            <button
+                onclick="showInvite()"
+            >
+
+                one more thing...
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     ICE CREAM INVITATION
+================================================== -->
+
+<section
+    class="screen"
+    id="inviteScreen"
+>
+
+    <div class="card">
+
+
+        <div class="small-text">
+
+            AFTER THE SUMMATIVE...
+
+        </div>
+
+
+        <h1>
+
+            Ice Cream? 🍦
+
+        </h1>
+
+
+        <p>
+
+            After all that studying,
+
+            <br>
+
+            I think you deserve
+            a little break.
+
+            <br><br>
+
+            Would you like to get
+            some ice cream with me after the summative? ♡
+
+            <br><br>
+
+            Pick the dates you're free baby🫶🫶🫶
+
+        </p>
+
+
+        <!-- ==========================================
+             CALENDAR
+        =========================================== -->
+
+        <div class="calendar-area">
+
+
+            <!-- FLOWER 1 -->
+
+            <img
+                class="calendar-img img-one"
+                src="1.png"
+                alt=""
+            >
+
+
+            <!-- FLOWER 2 -->
+
+            <img
+                class="calendar-img img-two"
+                src="2.png"
+                alt=""
+            >
+
+
+            <!-- FLOWER 3 -->
+
+            <img
+                class="calendar-img img-three"
+                src="3.png"
+                alt=""
+            >
+
+
+            <!-- CALENDAR BOX -->
+
+            <div class="calendar-box">
+
+
+                <div class="month">
+
+                    August 2026
+
+                </div>
+
+
+                <!-- DAYS OF WEEK -->
+
+                <div class="weekdays">
+
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+
+                </div>
+
+
+                <!-- CALENDAR DATES -->
+
+                <div
+                    class="days"
+                    id="days"
+                ></div>
+
+
+                <div
+                    class="selected-message"
+                    id="selectedMessage"
+                >
+
+                    Tap the dates you're free 🍦
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            onclick="finishInvite()"
+        >
+
+            sounds good ♡
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+
+/* =========================
+   FALLING PETALS
+========================= */
+
+function createPetal() {
+
+    const petal =
+        document.createElement("div");
+
+    petal.className =
+        "petal";
+
+
+    const flowers = [
+
+        "🌸",
+        "🌷",
+        "🌺",
+        "🌼",
+        "💮"
+
+    ];
+
+
+    petal.innerText =
+        flowers[
+            Math.floor(
+                Math.random()
+                *
+                flowers.length
+            )
+        ];
+
+
+    petal.style.left =
+        Math.random()
+        *
+        100
+        +
+        "vw";
+
+
+    petal.style.fontSize =
+        (
+            12
+            +
+            Math.random()
+            *
+            15
+        )
+        +
+        "px";
+
+
+    petal.style.animationDuration =
+        (
+            5
+            +
+            Math.random()
+            *
+            5
+        )
+        +
+        "s";
+
+
+    document.body.appendChild(
+        petal
+    );
+
+
+    setTimeout(
+        function() {
+
+            petal.remove();
+
+        },
+        10000
+    );
+
+}
+
+
+setInterval(
+    createPetal,
+    450
+);
+
+
+/* =========================
+   FLOWER CLICK
+========================= */
+
+function showMessage() {
+
+    document
+        .querySelector(
+            ".flower-container"
+        )
+        .style.display =
+        "none";
+
+
+    document
+        .querySelector(
+            ".click-text"
+        )
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById(
+            "message"
+        )
+        .style.display =
+        "block";
+
+}
+
+
+/* =========================
+   SHOW CALENDAR
+========================= */
+
+function showInvite() {
+
+    document
+        .getElementById(
+            "goodluckScreen"
+        )
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById(
+            "inviteScreen"
+        )
+        .style.display =
+        "flex";
+
+
+    window.scrollTo(
+        0,
+        0
+    );
+
+}
+
+
+/* =========================
+   CALENDAR
+========================= */
+
+const daysContainer =
+    document.getElementById(
+        "days"
+    );
+
+
+/*
+August 1, 2026 = Saturday
+*/
+
+const firstDay =
+    new Date(
+        2026,
+        7,
+        1
+    ).getDay();
+
+
+const totalDays = 31;
+
+
+let selectedDates = [];
+
+
+/* EMPTY SPACES */
+
+for (
+    let i = 0;
+    i < firstDay;
+    i++
+) {
+
+    const empty =
+        document.createElement(
+            "div"
+        );
+
+    daysContainer.appendChild(
+        empty
+    );
+
+}
+
+
+/* CREATE DAYS */
+
+for (
+    let date = 1;
+    date <= totalDays;
+    date++
+) {
+
+    const day =
+        document.createElement(
+            "div"
+        );
+
+
+    day.className =
+        "day";
+
+
+    day.innerText =
+        date;
+
+
+    day.onclick =
+        function() {
+
+
+            day.classList.toggle(
+                "selected"
+            );
+
+
+            if (
+                day.classList.contains(
+                    "selected"
+                )
+            ) {
+
+                if (
+                    !selectedDates.includes(
+                        date
+                    )
+                ) {
+
+                    selectedDates.push(
+                        date
+                    );
+
+                }
+
+            }
+
+            else {
+
+                selectedDates =
+                    selectedDates.filter(
+                        function(d) {
+
+                            return d !== date;
+
+                        }
+                    );
+
+            }
+
+
+            selectedDates.sort(
+                function(a,b) {
+
+                    return a - b;
+
+                }
+            );
+
+
+            updateSelectedMessage();
+
+        };
+
+
+    daysContainer.appendChild(
+        day
+    );
+
+}
+
+
+/* =========================
+   UPDATE MESSAGE
+========================= */
+
+function updateSelectedMessage() {
+
+    const message =
+        document.getElementById(
+            "selectedMessage"
+        );
+
+
+    if (
+        selectedDates.length === 0
+    ) {
+
+        message.innerText =
+            "Tap the dates you're free 🍦";
+
+        return;
+
+    }
+
+
+    message.innerText =
+        "You're free on August "
+        +
+        selectedDates.join(", ")
+        +
+        " ♡";
+
+}
+
+
+/* =========================
+   FINAL BUTTON
+========================= */
+
+function finishInvite() {
+
+    if (
+        selectedDates.length === 0
+    ) {
+
+        alert(
+            "Pick at least one date first! 🍦"
+        );
+
+        return;
+
+    }
+
+
+    alert(
+
+        "YAY! ♡\n\n" +
+
+        "You're free on August " +
+
+        selectedDates.join(", ") +
+
+        " 🍦"
+
+    );
+
+}
+
+</script>
+
+</body>
+</html>
